@@ -4,18 +4,28 @@ import "github.com/spotinst/spotinst-sdk-go/spotinst/util/jsonutil"
 
 // NodePoolProperties region
 type NodePoolProperties struct {
-	MaxPodsPerNode     *int             `json:"maxPodsPerNode,omitempty"`
-	EnableNodePublicIP *bool            `json:"enableNodePublicIP,omitempty"`
-	OsDiskSizeGB       *int             `json:"osDiskSizeGB,omitempty"`
-	OsDiskType         *string          `json:"osDiskType,omitempty"`
-	OsType             *string          `json:"osType,omitempty"`
-	OsSKU              *string          `json:"osSKU,omitempty"`
-	KubernetesVersion  *string          `json:"kubernetesVersion,omitempty"`
-	PodSubnetIDs       []string         `json:"podSubnetIDs,omitempty"`
-	VnetSubnetIDs      []string         `json:"vnetSubnetIDs,omitempty"`
-	LinuxOSConfig      *LinuxOSConfig   `json:"linuxOSConfig,omitempty"`
-	LocalDnsProfile    *LocalDnsProfile `json:"localDnsProfile,omitempty"`
-	EncryptionAtHost   *bool            `json:"encryptionAtHost,omitempty"`
+	MaxPodsPerNode     *int               `json:"maxPodsPerNode,omitempty"`
+	EnableNodePublicIP *bool              `json:"enableNodePublicIP,omitempty"`
+	OsDiskSizeGB       *int               `json:"osDiskSizeGB,omitempty"`
+	OsDiskType         *string            `json:"osDiskType,omitempty"`
+	OsType             *string            `json:"osType,omitempty"`
+	OsSKU              *string            `json:"osSKU,omitempty"`
+	KubernetesVersion  *string            `json:"kubernetesVersion,omitempty"`
+	PodSubnetIDs       []string           `json:"podSubnetIDs,omitempty"`
+	VnetSubnetIDs      []string           `json:"vnetSubnetIDs,omitempty"`
+	LinuxOSConfig      *LinuxOSConfig     `json:"linuxOSConfig,omitempty"`
+	LocalDnsProfile    *LocalDnsProfile   `json:"localDnsProfile,omitempty"`
+	EncryptionAtHost   *bool              `json:"encryptionAtHost,omitempty"`
+	DynamicVolumeSize  *DynamicVolumeSize `json:"dynamicVolumeSize,omitempty"`
+
+	forceSendFields []string
+	nullFields      []string
+}
+
+type DynamicVolumeSize struct {
+	BaseSize            *int    `json:"baseSize,omitempty"`
+	Resource            *string `json:"resource,omitempty"`
+	SizePerResourceUnit *int    `json:"sizePerResourceUnit,omitempty"`
 
 	forceSendFields []string
 	nullFields      []string
@@ -107,6 +117,43 @@ func (o *NodePoolProperties) SetPodSubnetIDs(v []string) *NodePoolProperties {
 func (o *NodePoolProperties) SetVnetSubnetIDs(v []string) *NodePoolProperties {
 	if o.VnetSubnetIDs = v; o.VnetSubnetIDs == nil {
 		o.nullFields = append(o.nullFields, "VnetSubnetIDs")
+	}
+	return o
+}
+
+func (o *NodePoolProperties) SetDynamicVolumeSize(v *DynamicVolumeSize) *NodePoolProperties {
+	if o.DynamicVolumeSize = v; o.DynamicVolumeSize == nil {
+		o.nullFields = append(o.nullFields, "DynamicVolumeSize")
+	}
+	return o
+}
+
+// endregion
+
+// DynamicVolumeSize region
+func (o DynamicVolumeSize) MarshalJSON() ([]byte, error) {
+	type noMethod DynamicVolumeSize
+	raw := noMethod(o)
+	return jsonutil.MarshalJSON(raw, o.forceSendFields, o.nullFields)
+}
+
+func (o *DynamicVolumeSize) SetBaseSize(v *int) *DynamicVolumeSize {
+	if o.BaseSize = v; o.BaseSize == nil {
+		o.nullFields = append(o.nullFields, "BaseSize")
+	}
+	return o
+}
+
+func (o *DynamicVolumeSize) SetResource(v *string) *DynamicVolumeSize {
+	if o.Resource = v; o.Resource == nil {
+		o.nullFields = append(o.nullFields, "Resource")
+	}
+	return o
+}
+
+func (o *DynamicVolumeSize) SetSizePerResourceUnit(v *int) *DynamicVolumeSize {
+	if o.SizePerResourceUnit = v; o.SizePerResourceUnit == nil {
+		o.nullFields = append(o.nullFields, "SizePerResourceUnit")
 	}
 	return o
 }
