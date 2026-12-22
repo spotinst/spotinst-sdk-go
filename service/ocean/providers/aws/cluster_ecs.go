@@ -304,6 +304,7 @@ type ECSRoll struct {
 	Comment                   *string  `json:"comment,omitempty"`
 	BatchSizePercentage       *int     `json:"batchSizePercentage,omitempty"`
 	BatchMinHealthyPercentage *int     `json:"batchMinHealthyPercentage,omitempty"`
+	ReportPartialCompletion   *bool    `json:"reportPartialCompletion,omitempty"`
 	LaunchSpecIDs             []string `json:"launchSpecIds,omitempty"`
 	InstanceIDs               []string `json:"instanceIds,omitempty"`
 
@@ -1227,6 +1228,13 @@ func (o *ECSRoll) SetBatchSizePercentage(v *int) *ECSRoll {
 func (o *ECSRoll) SetBatchMinHealthyPercentage(v *int) *ECSRoll {
 	if o.BatchMinHealthyPercentage = v; o.BatchMinHealthyPercentage == nil {
 		o.nullFields = append(o.nullFields, "BatchMinHealthyPercentage")
+	}
+	return o
+}
+
+func (o *ECSRoll) SetReportPartialCompletion(v *bool) *ECSRoll {
+	if o.ReportPartialCompletion = v; o.ReportPartialCompletion == nil {
+		o.nullFields = append(o.nullFields, "ReportPartialCompletion")
 	}
 	return o
 }
