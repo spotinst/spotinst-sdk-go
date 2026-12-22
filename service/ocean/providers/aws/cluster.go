@@ -435,6 +435,7 @@ type RollSpec struct {
 	BatchSizePercentage          *int     `json:"batchSizePercentage,omitempty"`
 	BatchMinHealthyPercentage    *int     `json:"batchMinHealthyPercentage,omitempty"`
 	RespectPDB                   *bool    `json:"respectPdb,omitempty"`
+	ReportPartialCompletion      *bool    `json:"reportPartialCompletion,omitempty"`
 	DisableLaunchSpecAutoScaling *bool    `json:"disableLaunchSpecAutoScaling,omitempty"`
 	LaunchSpecIDs                []string `json:"launchSpecIds,omitempty"`
 	InstanceIDs                  []string `json:"instanceIds,omitempty"`
@@ -2125,6 +2126,13 @@ func (o *RollSpec) SetBatchMinHealthyPercentage(v *int) *RollSpec {
 func (o *RollSpec) SetRespectPDB(v *bool) *RollSpec {
 	if o.RespectPDB = v; o.RespectPDB == nil {
 		o.nullFields = append(o.nullFields, "RespectPDB")
+	}
+	return o
+}
+
+func (o *RollSpec) SetReportPartialCompletion(v *bool) *RollSpec {
+	if o.ReportPartialCompletion = v; o.ReportPartialCompletion == nil {
+		o.nullFields = append(o.nullFields, "ReportPartialCompletion")
 	}
 	return o
 }
